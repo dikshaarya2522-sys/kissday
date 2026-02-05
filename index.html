@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Kiss Day 💋</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:radial-gradient(circle,#ff4d6d,#c9184a);
+}
+
+/* Container */
+.container{
+  position:relative;
+  z-index:2;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+h1{
+  color:white;
+  margin-top:20px;
+  font-size:2.5rem;
+  text-shadow:0 0 12px #ffb3c6;
+}
+
+/* Image */
+#kissPic{
+  width:260px;
+  height:260px;
+  object-fit:cover;
+  border-radius:20px;
+  cursor:pointer;
+  animation:movePic 6s linear infinite alternate;
+  box-shadow:0 0 25px rgba(255,255,255,0.7);
+}
+
+@keyframes movePic{
+  0%{transform:translate(-120px,-60px);}
+  50%{transform:translate(120px,40px);}
+  100%{transform:translate(-60px,120px);}
+}
+
+/* Popup message */
+.popup{
+  position:fixed;
+  bottom:-100%;
+  left:50%;
+  transform:translateX(-50%);
+  width:85%;
+  background:white;
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  transition:0.6s;
+  z-index:5;
+  box-shadow:0 0 25px rgba(0,0,0,0.35);
+}
+
+.popup.show{
+  bottom:50px;
+}
+
+/* Emoji background */
+.emoji-bg span{
+  position:absolute;
+  font-size:26px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(100vh) scale(0.5);
+    opacity:0;
+  }
+  20%{opacity:1;}
+  100%{
+    transform:translateY(-10vh) scale(1.3);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="emoji-bg"></div>
+
+<div class="container">
+  <img src="kiss.jpg" id="kissPic" alt="Kiss Day Pic">
+  <h1>Happy Kiss Day 💋</h1>
+</div>
+
+<div class="popup" id="popup">
+  <p>
+    Happy Kiss Day 💖<br><br>
+    Some moments don’t need words, just a little warmth and a sweet smile.  
+    This tiny surprise is just to remind you how special you are  
+    and how effortlessly you make everything brighter 🌹💫
+  </p>
+</div>
+
+<script>
+const emojiBg = document.querySelector(".emoji-bg");
+const popup = document.getElementById("popup");
+const pic = document.getElementById("kissPic");
+
+/* Create floating kiss emojis */
+for(let i=0;i<45;i++){
+  let span=document.createElement("span");
+  span.innerText="💋";
+  span.style.left=Math.random()*100+"vw";
+  span.style.animationDuration=(3+Math.random()*5)+"s";
+  emojiBg.appendChild(span);
+}
+
+/* Click image to show message */
+pic.addEventListener("click",()=>{
+  popup.classList.toggle("show");
+});
+</script>
+
+</body>
+</html>
